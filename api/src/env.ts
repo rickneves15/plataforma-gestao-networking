@@ -10,6 +10,9 @@ const envSchema = z.object({
 
   // Database
   DATABASE_URL: z.url().startsWith('postgresql://'),
+
+  // Frontend
+  FRONTEND_URL: z.string().default('http://localhost:3000'),
 })
 
 export const env = envSchema.parse(process.env)

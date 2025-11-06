@@ -1,3 +1,6 @@
-import { start } from '~/app'
+import { server } from '~/app'
+import { env } from './env'
 
-start()
+server.listen({ port: env.PORT, host: env.HOST }).then(() => {
+  console.log('HTTP server running!')
+})
