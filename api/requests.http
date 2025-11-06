@@ -1,0 +1,26 @@
+@host = localhost:3333
+
+### Health Check
+GET http://{{host}}/health
+
+### Create a new intention
+POST http://{{host}}/api/intentions
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "phone": "123456789",
+  "message": "Hello World"
+}
+
+### List all intentions
+GET http://{{host}}/api/intentions
+
+### Approve an intention
+PATCH http://{{host}}/api/intentions/019a5aac-9490-767c-a857-ea3b58fef021/approve
+
+### Reject an intention
+PATCH http://{{host}}/api/intentions/123e4567-e89b-12d3-a456-426614174000/reject
+
+
