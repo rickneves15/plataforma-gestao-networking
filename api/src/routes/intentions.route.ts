@@ -21,7 +21,7 @@ export const intentionsRoute: FastifyPluginAsyncZod = async app => {
         body: z.object({
           name: z.string().min(1),
           email: z.email(),
-          phone: z.string().min(1),
+          business: z.string().min(1),
           message: z.string().min(1),
         }),
         response: {
@@ -33,7 +33,7 @@ export const intentionsRoute: FastifyPluginAsyncZod = async app => {
       },
     },
     async (request, reply) => {
-      const { name, email, phone, message } = request.body
+      const { name, email, business, message } = request.body
 
       const existingIntention = await db
         .select()
@@ -45,16 +45,16 @@ export const intentionsRoute: FastifyPluginAsyncZod = async app => {
         let errorMessage: string
         switch (status) {
           case 'pending':
-            errorMessage = 'Your intention is pending review.'
+            errorMessage = 'Sua intenção está pendente de revisão.'
             break
           case 'approved':
-            errorMessage = 'Your intention has already been approved.'
+            errorMessage = 'Sua intenção já foi aprovada.'
             break
           case 'rejected':
-            errorMessage = 'Your intention was rejected.'
+            errorMessage = 'Sua intenção foi rejeitada.'
             break
           default:
-            errorMessage = `Your intention status: ${status}`
+            errorMessage = `Status da sua intenção: ${status}`
         }
 
         return reply.status(400).send({
@@ -66,7 +66,7 @@ export const intentionsRoute: FastifyPluginAsyncZod = async app => {
 
       const result = await db
         .insert(schema.intentions)
-        .values({ name, email, phone, message })
+        .values({ name, email, business, message })
         .returning()
 
       return reply.status(201).send({ intentionId: result[0].id })
@@ -92,7 +92,7 @@ export const intentionsRoute: FastifyPluginAsyncZod = async app => {
                 id: z.uuid(),
                 name: z.string(),
                 email: z.email(),
-                phone: z.string(),
+                business: z.string(),
                 message: z.string(),
                 status: z.enum(['pending', 'approved', 'rejected']),
                 created_at: z.date(),
@@ -111,7 +111,7 @@ export const intentionsRoute: FastifyPluginAsyncZod = async app => {
           id: schema.intentions.id,
           name: schema.intentions.name,
           email: schema.intentions.email,
-          phone: schema.intentions.phone,
+          business: schema.intentions.business,
           message: schema.intentions.message,
           status: schema.intentions.status,
           created_at: schema.intentions.createdAt,
