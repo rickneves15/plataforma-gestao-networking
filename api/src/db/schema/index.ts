@@ -1,7 +1,7 @@
-import { intentions } from "./intentions";
-import { invites } from "./invites";
+import { intentions } from './intentions'
+import { invites } from './invites'
 
 export const schema = {
-	intentions,
-	invites,
-};
+  intentions,
+  invites,
+}
