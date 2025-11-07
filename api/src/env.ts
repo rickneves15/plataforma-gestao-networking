@@ -11,6 +11,10 @@ const envSchema = z.object({
   // Database
   DATABASE_URL: z.url().startsWith('postgresql://'),
 
+  // JWT
+  JWT_SECRET: z.string(),
+  JWT_EXPIRES_IN: z.string(),
+
   // Frontend
   FRONTEND_URL: z.string().default('http://localhost:3000'),
 })

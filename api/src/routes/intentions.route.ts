@@ -3,6 +3,7 @@ import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import z from 'zod'
 import { db } from '~/db/client'
 import { schema } from '~/db/schema'
+import { env } from '~/env'
 import { responseErrorSchema } from '~/schemas/response'
 
 export const intentionsRoute: FastifyPluginAsyncZod = async app => {
@@ -80,6 +81,7 @@ export const intentionsRoute: FastifyPluginAsyncZod = async app => {
   app.get(
     '/api/intentions',
     {
+      onRequest: [app.verifyRole(['ADMIN'])],
       schema: {
         summary: 'List intentions',
         description: 'List intentions',
@@ -102,10 +104,16 @@ export const intentionsRoute: FastifyPluginAsyncZod = async app => {
           401: responseErrorSchema,
         },
       },
-      // Admin authentication/authorization can be added here
     },
     async (_, reply) => {
-      // For now, no authentication guard. Add one in production!
+      const token = app.jwt.sign(
+        { email: 'rick@email.com', role: 'ADMIN', name: 'Rick' },
+        {
+          expiresIn: env.JWT_EXPIRES_IN,
+          sub: '019a5bd4-3f1f-743a-afbd-048570b10f0b',
+        }
+      )
+
       const intentions = await db
         .select({
           id: schema.intentions.id,
@@ -191,6 +199,13 @@ export const intentionsRoute: FastifyPluginAsyncZod = async app => {
           expiresAt: expiresAt,
         })
         .returning()
+
+      // Simulate a token generation and "send it by email"
+      // (In production, integrate with a mail provider)
+      // Simulate "sending" the email
+      console.log(
+        `[email simulation] Sent intention confirmation token to ${intention.email}: ${inviteToken}`
+      )
 
       return reply.status(201).send({
         inviteId: invite.id,

@@ -12,8 +12,10 @@ import { env } from './env'
 import { rateLimitPlugin } from './plugins/rate-limit'
 import { healthRoute } from './routes/health-route'
 import { intentionsRoute } from './routes/intentions.route'
+import authPlugin from './plugins/auth'
+import { authRoute } from './routes/auth-route'
 
-const server = Fastify()
+const server = Fastify().withTypeProvider<ZodTypeProvider>()
 
 // CORS
 server.register(cors, {
@@ -23,6 +25,9 @@ server.register(cors, {
 
 // Rate limiting
 server.register(rateLimitPlugin)
+
+// Authentication
+server.register(authPlugin)
 
 if (env.NODE_ENV === 'development') {
   server.register(fastifySwagger, {
@@ -50,6 +55,7 @@ server.setSerializerCompiler(serializerCompiler)
 server.register(healthRoute)
 
 // Routes
+server.register(authRoute)
 server.register(intentionsRoute)
 
 export { server }
