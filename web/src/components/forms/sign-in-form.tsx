@@ -1,10 +1,8 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
 import { useForm } from 'react-hook-form'
-import { toast } from 'sonner'
 import { Button } from '~/components/ui/button'
 import {
   Form,
@@ -17,15 +15,12 @@ import {
 import { Input } from '~/components/ui/input'
 import { Spinner } from '~/components/ui/spinner'
 import { StrongPasswordInput } from '~/components/ui/strong-password'
-import { api } from '~/lib/api'
-import { setLocalStorage } from '~/lib/local-storage'
+import { useAuth } from '~/providers/auth-provider'
 import { type SignInType, signInSchema } from '~/schemas/sign-in-form-schema'
-import { useAuthStore } from '~/store/use-auth-store'
 
 export function SignInForm() {
   const [isPending, startTransition] = useTransition()
-  const router = useRouter()
-  const { setUser, setToken } = useAuthStore()
+  const { onSignIn } = useAuth()
 
   const form = useForm<SignInType>({
     resolver: zodResolver(signInSchema),
@@ -37,24 +32,8 @@ export function SignInForm() {
 
   const onSubmit = (data: SignInType) => {
     startTransition(async () => {
-      try {
-        const response = await api.post('/auth/sign-in', data)
-        toast.success(response.data?.message || 'Entrada efetuada com sucesso!')
-        const { user, token } = response.data
-
-        setUser(user)
-        setToken(token)
-        setLocalStorage('token', token)
-        setLocalStorage('user', user)
-
-        router.push('/dashboard')
-        form.reset()
-      } catch (error: any) {
-        const customMessage =
-          (error?.response?.data?.message as string) ||
-          'Erro ao entrar. Verifique seu e-mail e senha e tente novamente.'
-        toast.error(customMessage)
-      }
+      await onSignIn(data.email, data.password)
+      form.reset()
     })
   }
 
@@ -80,7 +59,6 @@ export function SignInForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Empresa</FormLabel>
               <FormControl>
                 <StrongPasswordInput {...field} />
               </FormControl>
