@@ -1,5 +1,27 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1762485514750,
+      "tag": "0000_add-intentions-table",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1762485543817,
+      "tag": "0001_add-invites-table",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1762485581091,
+      "tag": "0002_add-users-table",
+      "breakpoints": true
+    }
+  ]
 }
