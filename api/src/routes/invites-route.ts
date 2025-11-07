@@ -15,10 +15,10 @@ export const invitesRoute: FastifyPluginAsyncZod = async app => {
     '/api/invites/:token',
     {
       schema: {
-        summary: 'Get invite',
-        description: 'Get invite',
+        summary: 'Verify invite',
+        description: 'Verify invite',
         tags: ['invites'],
-        operationId: 'getInvite',
+        operationId: 'verifyInvite',
         params: z.object({
           token: z.string(),
         }),
@@ -109,10 +109,10 @@ export const invitesRoute: FastifyPluginAsyncZod = async app => {
     '/api/invites/accept',
     {
       schema: {
-        summary: 'Approve invite',
-        description: 'Approve invite',
+        summary: 'Complete Registration',
+        description: 'Complete Registration',
         tags: ['invites'],
-        operationId: 'approveInvite',
+        operationId: 'completeRegistration',
         body: z.object({
           name: z.string(),
           email: z.string(),
