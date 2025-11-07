@@ -20,6 +20,13 @@ describe.skip('Auth Route', async () => {
 
     expect(res.statusCode).toBe(200)
     expect(res.body).toEqual({
+      user: {
+        id: expect.any(String),
+        email: expect.any(String),
+        name: expect.any(String),
+        business: expect.any(String),
+        role: expect.any(String),
+      },
       token: expect.any(String),
     })
   })

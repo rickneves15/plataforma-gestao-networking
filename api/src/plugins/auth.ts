@@ -1,15 +1,11 @@
-import type {
-  FastifyInstance,
-  FastifyPluginAsync,
-  FastifyReply,
-  FastifyRequest,
-} from 'fastify'
+import fastifyCookie from '@fastify/cookie'
 import fastifyJwt from '@fastify/jwt'
-import { env } from '~/env'
+import { eq } from 'drizzle-orm'
+import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
+import fp from 'fastify-plugin'
 import { db } from '~/db/client'
 import { schema } from '~/db/schema'
-import { eq } from 'drizzle-orm'
-import fp from 'fastify-plugin'
+import { env } from '~/env'
 
 export interface RequestUser {
   sub: string
@@ -33,18 +29,30 @@ declare module 'fastify' {
 }
 
 // export const authPlugin: FastifyPluginAsync = async app => {
-export default fp(async function (app: FastifyInstance) {
+export default fp(async (app: FastifyInstance) => {
   await app.register(fastifyJwt, {
+    secret: env.JWT_SECRET,
+  })
+
+  await app.register(fastifyCookie, {
     secret: env.JWT_SECRET,
   })
 
   app.decorate(
     'authenticate',
-    async function (request: FastifyRequest, reply: FastifyReply) {
+    async (request: FastifyRequest, reply: FastifyReply) => {
       try {
         const authHeader = request.headers.authorization
 
         if (!authHeader) {
+          reply.setCookie('token', '', {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            path: '/',
+            maxAge: 0,
+          })
+
           return reply.status(401).send({
             statusCode: 401,
             error: 'Unauthorized',
@@ -54,6 +62,14 @@ export default fp(async function (app: FastifyInstance) {
 
         const parts = authHeader.split(' ')
         if (parts.length !== 2 || parts[0] !== 'Bearer') {
+          reply.setCookie('token', '', {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            path: '/',
+            maxAge: 0,
+          })
+
           return reply.status(401).send({
             statusCode: 401,
             code: 'AUTH_BAD_FORMAT',
@@ -83,7 +99,7 @@ export default fp(async function (app: FastifyInstance) {
   )
 
   // Helper to get user from token
-  app.decorate('getUser', async function (request: any) {
+  app.decorate('getUser', async (request: any) => {
     const decoded = request.user
 
     if (!decoded || !decoded.sub) {
@@ -100,8 +116,9 @@ export default fp(async function (app: FastifyInstance) {
   })
 
   // Role verification decorator
-  app.decorate('verifyRole', function (allowedRoles: string[]) {
-    return async function (request: any, reply: any) {
+  app.decorate(
+    'verifyRole',
+    (allowedRoles: string[]) => async (request: any, reply: any) => {
       await app.authenticate(request, reply)
 
       const user = await app.getUser(request)
@@ -124,5 +141,5 @@ export default fp(async function (app: FastifyInstance) {
 
       request.userData = user
     }
-  })
+  )
 })
