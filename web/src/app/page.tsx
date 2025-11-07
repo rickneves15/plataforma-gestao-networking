@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { IntentionForm } from '~/components/forms/intention-form'
+import { Button } from '~/components/ui/button'
 import {
   Card,
   CardContent,
@@ -22,6 +23,13 @@ export default function Home() {
             </CardHeader>
             <CardContent>
               <IntentionForm />
+              <div className="mt-6 text-center">
+                <Link href="/sign-in">
+                  <Button className="cursor-pointer" variant="link">
+                    Já possui acesso? Entrar
+                  </Button>
+                </Link>
+              </div>
             </CardContent>
           </Card>
         </div>

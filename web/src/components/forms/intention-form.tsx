@@ -15,14 +15,15 @@ import {
   FormMessage,
 } from '~/components/ui/form'
 import { Input } from '~/components/ui/input'
+import { Spinner } from '~/components/ui/spinner'
+import { Textarea } from '~/components/ui/textarea'
 import { api } from '~/lib/api'
-import { wait } from '~/lib/wait'
-import { intentionSchema } from '~/schemas/intention.schema'
-import { Spinner } from '../ui/spinner'
-import { Textarea } from '../ui/textarea'
+import { useAuth } from '~/providers/auth-provider'
+import { intentionSchema } from '~/schemas/intention-form.schema'
 
 export function IntentionForm() {
   const [isPending, startTransition] = useTransition()
+  const { onVerifyToken } = useAuth()
 
   const form = useForm<z.infer<typeof intentionSchema>>({
     resolver: zodResolver(intentionSchema),
