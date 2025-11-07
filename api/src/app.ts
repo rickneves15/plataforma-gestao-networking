@@ -9,11 +9,12 @@ import {
   type ZodTypeProvider,
 } from 'fastify-type-provider-zod'
 import { env } from './env'
+import authPlugin from './plugins/auth'
 import { rateLimitPlugin } from './plugins/rate-limit'
+import { authRoute } from './routes/auth-route'
 import { healthRoute } from './routes/health-route'
 import { intentionsRoute } from './routes/intentions.route'
-import authPlugin from './plugins/auth'
-import { authRoute } from './routes/auth-route'
+import { invitesRoute } from './routes/invites-route'
 
 const server = Fastify().withTypeProvider<ZodTypeProvider>()
 
@@ -57,5 +58,6 @@ server.register(healthRoute)
 // Routes
 server.register(authRoute)
 server.register(intentionsRoute)
+server.register(invitesRoute)
 
 export { server }

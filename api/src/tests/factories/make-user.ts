@@ -1,10 +1,10 @@
+import { randomUUID } from 'node:crypto'
 import { faker } from '@faker-js/faker'
+import jwt from 'jsonwebtoken'
 import { db } from '~/db/client'
 import { schema } from '~/db/schema'
-import { randomUUID } from 'node:crypto'
-import { hashPassword } from '~/lib/bcrypt'
-import jwt from 'jsonwebtoken'
 import { env } from '~/env'
+import { hashPassword } from '~/lib/bcrypt'
 
 export async function makeUser(role: 'ADMIN' | 'MEMBER' = 'MEMBER') {
   const passwordBeforeHash = randomUUID()
@@ -30,7 +30,7 @@ export async function makeUser(role: 'ADMIN' | 'MEMBER' = 'MEMBER') {
 export async function makeAuthenticatedUser(
   role: 'ADMIN' | 'MEMBER' = 'MEMBER'
 ) {
-  const { user } = await makeUser(role)
+  const { user, passwordBeforeHash } = await makeUser(role)
 
   if (!process.env.JWT_SECRET) {
     throw new Error('JWT_SECRET is required.')
@@ -41,5 +41,5 @@ export async function makeAuthenticatedUser(
     env.JWT_SECRET
   )
 
-  return { user, token }
+  return { user, passwordBeforeHash, token }
 }
