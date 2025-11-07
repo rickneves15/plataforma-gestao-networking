@@ -3,8 +3,12 @@
 
 ### 📘 Visão Geral
 
-A **Plataforma de Gestão para Grupos de Networking** tem como objetivo digitalizar e otimizar a gestão de grupos voltados à geração de negócios, substituindo planilhas e controles manuais por uma solução centralizada.  
-O sistema será composto por dois serviços independentes — **Frontend (Next.js 15)** e **Backend (Fastify)** — comunicando-se via **API REST** sobre HTTP, com banco de dados **PostgreSQL** gerenciado pelo **Drizzle ORM**.
+A **Plataforma de Gestão para Grupos de Networking** digitaliza e otimiza a gestão de grupos voltados à geração de negócios, substituindo planilhas e controles manuais por uma solução centralizada.  
+**Arquitetura bifurcada**:  
+- **Frontend**: Next.js 15, utilizando SSR/SSG, server actions, Zustand/Context, React Query e UI consistente com shadcn/ui.  
+- **Backend**: Fastify, tipado por Zod, validando todas as entradas/saídas e exposto via API REST.  
+- **Banco de Dados**: PostgreSQL, modelagem relacional por Drizzle ORM.  
+- **Comunicação via HTTP**, fluxos autenticados usando JWT.
 
 ---
 
@@ -23,6 +27,7 @@ flowchart LR
     Services[Business Logic]
     ORM[Drizzle ORM]
     DB[(PostgreSQL)]
+    Docs[Swagger / Scalar Docs]
   end
 
   UI --> APIClient
@@ -30,6 +35,7 @@ flowchart LR
   Routes --> Services
   Services --> ORM
   ORM --> DB
+  Backend --"OpenAPI Docs"--> Docs
 ```
 
 **Justificativas**
@@ -42,12 +48,16 @@ flowchart LR
 
 ## 2. 🗄️ Modelo de Dados (PostgreSQL + Drizzle ORM)
 
-**Padrões**
-- Todos os `id` usam **UUID v7**.  
-- Campos de auditoria: `created_at`, `updated_at`, `deleted_at`.  
-- Uso de **drizzle-kit** para migrações e schemas TypeScript.  
+Padrões:
+- Todas as entidades usam **UUID v7** como `id`
+- Campos auditáveis: `created_at`, `updated_at`, `deleted_at`
+- Schemas type-safe e migrações versionadas (`drizzle-kit`)
 
-### 🧱 Principais Entidades
+Principais Entidades  
+- `intentions`: candidatos
+- `invites`: tokens de cadastro resultantes de intenções aprovadas
+- `users`: membros/usuários do sistema
+- `referrals`, `thanks`, `meetings`, `meeting_attendance`, `payments`
 
 #### 1. `intentions`
 Formulário público de intenção de participação.
@@ -57,10 +67,11 @@ Formulário público de intenção de participação.
 | id | uuid | Identificador da intenção |
 | name | text | Nome completo |
 | email | text | E-mail do candidato |
-| phone | text | Telefone |
+| business | text | Empresa |
 | message | text | Mensagem opcional |
 | status | enum('pending','approved','rejected') | Situação atual |
 | created_at | timestamp | Data de criação |
+| updated_at | timestamp | Data de atualização |
 
 ---
 
@@ -73,25 +84,25 @@ Gerados após aprovação de intenção.
 | intention_id | uuid | FK → intentions.id |
 | token | text | Token único de acesso |
 | expires_at | timestamp | Expiração do convite |
-| used | boolean | Indica se o token foi usado |
+| created_at | updated_at | timestamp | Auditoria |
+| updated_at | timestamp | Data de atualização |
 
 ---
 
-#### 3. `members`
-Membros ativos da rede.
+#### 3. `users`
+Usuarios cadastrados no sistema.
 
 | Campo | Tipo | Descrição |
 |-------|------|------------|
 | id | uuid | Identificador do membro |
 | name | text | Nome |
 | email | text | E-mail |
-| phone | text | Telefone |
-| company | text | Empresa |
+| business | text | Empresa |
 | role | text | Cargo |
-| password_hash | text | Senha criptografada |
+| password | text | Senha criptografada |
 | type | enum('ADMIN','MEMBER') | Papel do membro |
-| status | enum('active','inactive') | Status |
 | created_at / updated_at | timestamp | Auditoria |
+| updated_at | timestamp | Data de atualização |
 
 ---
 
@@ -189,32 +200,30 @@ web/
 │   │   ├── ui/                 # shadcn/ui components
 │   │   ├── forms/              # Componentes de formulário
 │   │   └── shared/             # Reutilizáveis (Card, Modal, etc.)
-│   ├── hooks/
-│   │   ├── use-auth.ts         # Hook de autenticação
-│   │   └── use-toast.ts        # Notificações
 │   ├── lib/
 │   │   ├── api.ts              # Cliente HTTP
 │   │   └── utils.ts            # Funções auxiliares
 │   ├── schemas/                # Schemas Zod
 │   └── styles/                 # Tailwind
 ```
-
-**Principais Decisões**
-- Uso de **React Query** para cache e revalidação de dados.  
-- **Zustand** e **Context API** para gerenciamento de sessão e papel do usuário.  
-- **Playwright** para testes e2e e **React Testing Library** para unitários.  
-- **shadcn/ui** para consistência visual.  
-- RBAC simples baseado em roles para controle de acesso nas rotas.
+Decisões:
+- **React Query** como camada de cache e fetch.
+- **Zustand/Context** para sessão.
+- **Testes**: Playwright (e2e), RTL (unitários).
+- RBAC simplificado via roles.
 
 ---
 
 ## 4. 🔗 Definição da API (REST - Fastify + Zod)
 
-Todas as rotas retornam `application/json`.  
-Autenticação via **JWT** (Bearer Token).  
-Erros e respostas seguem padrão consistente.
+### Padrão de Middleware e Plugins
+- **CORS restrito ao FRONTEND_URL**.
+- **JWT obrigatório** para acesso autenticado.
+- **Rate limiting** aplicado (plugin custom).
+- **Zod** controla todos os schemas de request/response.
+- **Logger** sempre ligado em dev.
 
----
+### Rotas Ativas
 
 ### 🔐 Auth
 **POST /api/auth/sign-in**
