@@ -5,5 +5,5 @@ import { users } from './users'
 export const schema = {
   intentions,
   invites,
-  users
+  users,
 }
