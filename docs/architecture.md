@@ -217,7 +217,8 @@ Erros e respostas seguem padrão consistente.
 ---
 
 ### 🔐 Auth
-**POST /api/auth/sign-in**  
+**POST /api/auth/sign-in**
+**GET /api/auth/verify**
 _Request:_
 ```json
 { "email": "user@mail.com", "password": "123456" }
@@ -231,8 +232,6 @@ _Response:_
 
 ### 👥 Members
 **GET /api/members** → Lista de membros  
-**POST /api/members** → Cria membro (Admin)  
-**PATCH /api/members/:id/approve** → Aprova membro pendente  
 
 _Response (list):_
 ```json
@@ -244,10 +243,11 @@ _Response (list):_
 ### 💬 Intentions
 **POST /api/intentions** → Cria intenção pública  
 **GET /api/intentions** → Lista intenções (Admin)  
-**PATCH /api/intentions/:id/approve** → Aprova e gera convite  
+**PATCH /api/intentions/:id/approve** → Aprova e gera convite
+**PATCH /api/intentions/:id/reject** → Rejeita intenção
 _Response (create):_
 ```json
-{ "id": "uuid" }
+{ "intentionId": "uuid" }
 ```
 
 ---
