@@ -140,6 +140,7 @@ export const intentionsRoute: FastifyPluginAsyncZod = async app => {
   app.patch(
     '/api/intentions/:id/approve',
     {
+      onRequest: [app.verifyRole(['ADMIN'])],
       schema: {
         summary: 'Approve an intention',
         description: 'Approve an intention',
@@ -157,7 +158,6 @@ export const intentionsRoute: FastifyPluginAsyncZod = async app => {
           404: responseErrorSchema,
         },
       },
-      // Admin authentication/authorization can be added here
     },
     async (request, reply) => {
       const { id } = request.params
@@ -181,13 +181,11 @@ export const intentionsRoute: FastifyPluginAsyncZod = async app => {
         })
       }
 
-      // Approve intention
       await db
         .update(schema.intentions)
         .set({ status: 'approved', updatedAt: new Date() })
         .where(eq(schema.intentions.id, id))
 
-      // Generate invite
       const inviteToken = crypto.randomUUID()
       const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000) // 7 days
 
@@ -221,6 +219,7 @@ export const intentionsRoute: FastifyPluginAsyncZod = async app => {
   app.patch(
     '/api/intentions/:id/reject',
     {
+      onRequest: [app.verifyRole(['ADMIN'])],
       schema: {
         summary: 'Reject an intention',
         description: 'Reject an intention',
@@ -238,7 +237,6 @@ export const intentionsRoute: FastifyPluginAsyncZod = async app => {
           404: responseErrorSchema,
         },
       },
-      // Admin authentication/authorization can be added here
     },
     async (request, reply) => {
       const { id } = request.params

@@ -2,7 +2,7 @@ import request from 'supertest'
 import { server } from '~/app'
 import { makeAuthenticatedUser } from '~/tests/factories/make-user'
 
-describe.skip('Auth Route', async () => {
+describe('Auth Route', async () => {
   beforeAll(async () => {
     await server.ready()
   })
@@ -11,15 +11,16 @@ describe.skip('Auth Route', async () => {
     await server.close()
   })
 
-  const { user, token } = await makeAuthenticatedUser('ADMIN')
+  const { user, passwordBeforeHash, token } =
+    await makeAuthenticatedUser('ADMIN')
 
   it('should sign in with correct credentials', async () => {
-    const res = await request(server.server)
+    const response = await request(server.server)
       .post('/api/auth/sign-in')
-      .send({ email: user.email, password: user.password })
+      .send({ email: user.email, password: passwordBeforeHash })
 
-    expect(res.statusCode).toBe(200)
-    expect(res.body).toEqual({
+    expect(response.statusCode).toBe(200)
+    expect(response.body).toEqual({
       user: {
         id: expect.any(String),
         email: expect.any(String),
