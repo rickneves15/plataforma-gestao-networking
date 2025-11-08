@@ -12,7 +12,8 @@ export const userSchema = z.object({
   name: z.string(),
   email: z.email(),
   business: z.string(),
-  role: z.enum(['ADMIN', 'MEMBER']),
+  role: rolesSchema,
+  created_at: z.date(),
 })
 
 export type User = z.infer<typeof userSchema>

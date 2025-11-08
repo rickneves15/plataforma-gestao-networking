@@ -15,7 +15,6 @@ import { DataTableColumnHeader } from '~/components/data-table/data-table-column
 import { DataTableToolbar } from '~/components/data-table/data-table-toolbar'
 import { Badge } from '~/components/ui/badge'
 import { Button } from '~/components/ui/button'
-import { Checkbox } from '~/components/ui/checkbox'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -29,6 +28,7 @@ import {
 } from '~/components/ui/tooltip'
 import { useDataTable } from '~/hooks/use-data-table'
 import { useIntentions } from '~/hooks/use-intentions'
+import { formatDate } from '~/lib/date'
 import { cn } from '~/lib/utils'
 import { type Intention, IntentionStatus } from '~/schemas/intension.schema'
 
@@ -146,6 +146,18 @@ export function IntentionTable() {
         },
         enableColumnFilter: true,
         maxSize: 100,
+      },
+      {
+        id: 'created_at',
+        accessorKey: 'created_at',
+        header: ({ column }: { column: Column<Intention, unknown> }) => (
+          <DataTableColumnHeader column={column} label="Data da Intenção" />
+        ),
+        cell: ({ cell }) => {
+          return (
+            <div>{formatDate(cell.getValue<Intention['created_at']>())}</div>
+          )
+        },
       },
       {
         id: 'actions',
