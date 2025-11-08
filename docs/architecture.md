@@ -59,114 +59,9 @@ Principais Entidades
 - `users`: membros/usuários do sistema
 - `referrals`, `thanks`, `meetings`, `meeting_attendance`, `payments`
 
-#### 1. `intentions`
-Formulário público de intenção de participação.
-
-| Campo | Tipo | Descrição |
-|-------|------|------------|
-| id | uuid | Identificador da intenção |
-| name | text | Nome completo |
-| email | text | E-mail do candidato |
-| business | text | Empresa |
-| message | text | Mensagem opcional |
-| status | enum('pending','approved','rejected') | Situação atual |
-| created_at | timestamp | Data de criação |
-| updated_at | timestamp | Data de atualização |
-
 ---
 
-#### 2. `invites`
-Gerados após aprovação de intenção.
-
-| Campo | Tipo | Descrição |
-|-------|------|------------|
-| id | uuid | Identificador do convite |
-| intention_id | uuid | FK → intentions.id |
-| token | text | Token único de acesso |
-| expires_at | timestamp | Expiração do convite |
-| created_at | updated_at | timestamp | Auditoria |
-| updated_at | timestamp | Data de atualização |
-
----
-
-#### 3. `users`
-Usuarios cadastrados no sistema.
-
-| Campo | Tipo | Descrição |
-|-------|------|------------|
-| id | uuid | Identificador do membro |
-| name | text | Nome |
-| email | text | E-mail |
-| business | text | Empresa |
-| role | text | Cargo |
-| password | text | Senha criptografada |
-| type | enum('ADMIN','MEMBER') | Papel do membro |
-| created_at / updated_at | timestamp | Auditoria |
-| updated_at | timestamp | Data de atualização |
-
----
-
-#### 4. `referrals`
-Indicações de negócios entre membros.
-
-| Campo | Tipo | Descrição |
-|-------|------|------------|
-| id | uuid | Identificador |
-| from_member_id | uuid | FK → members.id |
-| to_member_id | uuid | FK → members.id |
-| description | text | Descrição da indicação |
-| status | enum('new','in_progress','completed','lost') | Estado |
-| created_at | timestamp | Data de criação |
-
----
-
-#### 5. `thanks`
-Registro de agradecimentos ("obrigados") vinculados a indicações finalizadas.
-
-| Campo | Tipo | Descrição |
-|-------|------|------------|
-| id | uuid | Identificador |
-| referral_id | uuid | FK → referrals.id |
-| message | text | Mensagem de agradecimento |
-| created_at | timestamp | Data |
-
----
-
-#### 6. `meetings`
-Controle de reuniões.
-
-| Campo | Tipo | Descrição |
-|-------|------|------------|
-| id | uuid | Identificador |
-| type | enum('group','one_on_one') | Tipo |
-| date | date | Data da reunião |
-| description | text | Descrição |
-
----
-
-#### 7. `meeting_attendance`
-Histórico de presença em reuniões.
-
-| Campo | Tipo | Descrição |
-|-------|------|------------|
-| id | uuid | Identificador |
-| meeting_id | uuid | FK → meetings.id |
-| member_id | uuid | FK → members.id |
-| present | boolean | Presença registrada |
-
----
-
-#### 8. `payments`
-Controle financeiro (mensalidades).
-
-| Campo | Tipo | Descrição |
-|-------|------|------------|
-| id | uuid | Identificador |
-| member_id | uuid | FK → members.id |
-| amount | numeric | Valor |
-| due_date | date | Vencimento |
-| status | enum('pending','paid','overdue') | Situação |
-| paid_at | timestamp | Data de pagamento |
+![](<../.github/ERD schema.png>)
 
 ---
 
@@ -239,12 +134,12 @@ _Response:_
 
 ---
 
-### 👥 Members
-**GET /api/members** → Lista de membros  
+### 👥 Users
+**GET /api/users** → Lista de usuários (Admin)  
 
 _Response (list):_
 ```json
-{ "success": true, "data": [{ "id": "uuid", "name": "John Doe" }] }
+{ "users": [{ "id": "uuid", "name": "John Doe", "email": "user@mail.com", "role": "ADMIN" }] }
 ```
 
 ---
@@ -270,13 +165,14 @@ _Response (create):_
 ### 🤝 Referrals
 **POST /api/referrals** → Cria indicação  
 **GET /api/referrals** → Lista indicações enviadas e recebidas  
-**PATCH /api/referrals/:id/status** → Atualiza status da indicação  
+**PATCH /api/referrals/:id/in-progress** → Atualiza status para “in-progress”  
+**PATCH /api/referrals/:id/completed** → Atualiza status para “completed” 
+**PATCH /api/referrals/:id/lost** → Atualiza status para “lost”
 
 ---
 
 ### 🙏 Thanks
 **POST /api/thanks** → Cria agradecimento vinculado à indicação  
-**GET /api/thanks** → Lista “obrigados” por membro  
 
 ---
 
@@ -291,22 +187,6 @@ _Response (create):_
 **GET /api/payments** → Lista pagamentos do membro  
 **POST /api/payments** → Cria cobrança  
 **PATCH /api/payments/:id/pay** → Atualiza status para “paid”  
-
----
-
-### 📊 Dashboard
-**GET /api/dashboard**
-_Response:_
-```json
-{
-  "success": true,
-  "data": {
-    "active_members": 45,
-    "monthly_referrals": 12,
-    "monthly_thanks": 8
-  }
-}
-```
 
 ---
 
