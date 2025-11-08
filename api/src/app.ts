@@ -16,6 +16,7 @@ import { healthRoute } from './routes/health-route'
 import { intentionsRoute } from './routes/intentions.route'
 import { invitesRoute } from './routes/invites-route'
 import { meetingsRoute } from './routes/meetings-route'
+import { paymentsRoute } from './routes/payments-route'
 import { referralsRoute } from './routes/referrals-routes'
 import { thanksRoute } from './routes/thanks-route'
 import { usersRoute } from './routes/users-route'
@@ -69,5 +70,6 @@ server.register(usersRoute)
 server.register(referralsRoute)
 server.register(thanksRoute)
 server.register(meetingsRoute)
+server.register(paymentsRoute)
 
 export { server }

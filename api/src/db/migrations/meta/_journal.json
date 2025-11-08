@@ -50,6 +50,20 @@
       "when": 1762594459149,
       "tag": "0006_add-mettings-and-meeting-attendance-tables",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1762599873753,
+      "tag": "0007_add-payments-table",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1762599952052,
+      "tag": "0008_adjust-paid--column-to-payments-table",
+      "breakpoints": true
     }
   ]
 }

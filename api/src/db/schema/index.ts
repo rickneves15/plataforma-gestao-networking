@@ -5,6 +5,7 @@ import {
   meetingAttendanceRelations,
 } from './meeting-attendance'
 import { meetingRelations, meetings } from './meetings'
+import { payments } from './payments'
 import { referrals, referralsRelations } from './referrals'
 import { thanks, thanksRelations } from './thanks'
 import { userRelations, users } from './users'
@@ -22,4 +23,5 @@ export const schema = {
   meetingRelations,
   meetingAttendance,
   meetingAttendanceRelations,
+  payments,
 }
