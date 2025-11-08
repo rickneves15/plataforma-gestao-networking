@@ -3,19 +3,12 @@
 import {
   type Icon,
   IconCamera,
-  IconChartBar,
   IconDashboard,
-  IconDatabase,
   IconFileAi,
-  IconFileDescription,
   IconFileWord,
-  IconFolder,
-  IconHelp,
   IconInnerShadowTop,
   IconListDetails,
   IconReport,
-  IconSearch,
-  IconSettings,
   IconUsers,
 } from '@tabler/icons-react'
 import Link from 'next/link'
@@ -75,7 +68,6 @@ const sidebarRoutes: SidebarRoutesType[] = [
     title: 'Reuniões',
     url: '/dashboard/meetings',
     icon: IconCamera,
-    membersOnly: true,
   },
   {
     title: 'Cobranças',
