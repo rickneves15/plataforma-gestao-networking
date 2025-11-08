@@ -6,7 +6,15 @@ import { schema } from '~/db/schema'
 import type { RequestUser } from '~/plugins/auth'
 import { responseErrorSchema } from '~/schemas/response'
 
-const referralStatusAcceptedValues = ['new', 'in_progress', 'completed', 'lost']
+const referralStatusAcceptedValues = [
+  'new',
+  'in_progress',
+  'completed',
+  'lost',
+] as const
+
+const referralStatusEnum = z.enum(referralStatusAcceptedValues)
+type ReferralStatus = z.infer<typeof referralStatusEnum>
 
 export const referralsRoute: FastifyPluginAsyncZod = async app => {
   /**
@@ -87,6 +95,7 @@ export const referralsRoute: FastifyPluginAsyncZod = async app => {
                 }),
                 toUserId: z.uuid(),
                 description: z.string().min(1),
+                status: referralStatusEnum,
                 createdAt: z.date(),
               })
             ),
@@ -101,6 +110,7 @@ export const referralsRoute: FastifyPluginAsyncZod = async app => {
                   business: z.string(),
                 }),
                 description: z.string().min(1),
+                status: referralStatusEnum,
                 createdAt: z.date(),
               })
             ),
@@ -117,6 +127,7 @@ export const referralsRoute: FastifyPluginAsyncZod = async app => {
           id: true,
           toUserId: true,
           description: true,
+          status: true,
           createdAt: true,
         },
         with: {
@@ -138,6 +149,7 @@ export const referralsRoute: FastifyPluginAsyncZod = async app => {
           id: true,
           fromUserId: true,
           description: true,
+          status: true,
           createdAt: true,
         },
         with: {
@@ -178,7 +190,7 @@ export const referralsRoute: FastifyPluginAsyncZod = async app => {
           id: z.string(),
         }),
         body: z.object({
-          status: z.enum(['new', 'in_progress', 'completed', 'lost']),
+          status: referralStatusEnum,
         }),
         response: {
           201: z.object({
@@ -193,7 +205,7 @@ export const referralsRoute: FastifyPluginAsyncZod = async app => {
     async (request, reply) => {
       const { sub: userId } = request.user as RequestUser
       const { id } = request.params
-      const { status } = request.body
+      const status = request.body.status as ReferralStatus
 
       if (!referralStatusAcceptedValues.includes(status)) {
         return reply.status(400).send({

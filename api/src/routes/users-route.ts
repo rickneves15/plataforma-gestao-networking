@@ -12,7 +12,7 @@ export const usersRoute: FastifyPluginAsyncZod = async app => {
   app.get(
     '/api/users',
     {
-      onRequest: [app.verifyRole(['ADMIN'])],
+      onRequest: [app.authenticate],
       schema: {
         summary: 'Get all users',
         description: 'Get all users',
