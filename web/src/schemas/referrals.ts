@@ -19,6 +19,15 @@ export const userReferralSchema = z.object({
 export const referralReceivedSchema = z.object({
   id: z.uuid(),
   fromUser: userReferralSchema,
+  thanks: z
+    .object({
+      id: z.uuid(),
+      message: z.string(),
+      referralId: z.uuid(),
+      createdAt: z.date(),
+      updatedAt: z.date(),
+    })
+    .optional(),
   toUserId: z.uuid(),
   description: z.string().min(1),
   status: referralStatusEnum,
