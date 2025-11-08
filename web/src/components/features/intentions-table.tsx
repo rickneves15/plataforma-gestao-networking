@@ -56,7 +56,7 @@ export function IntentionTable() {
         ),
         cell: ({ cell }) => <div>{cell.getValue<Intention['name']>()}</div>,
         meta: {
-          label: 'name',
+          label: 'Nome',
           placeholder: 'Procurar por nome...',
           variant: 'text',
           icon: Text,
@@ -72,6 +72,9 @@ export function IntentionTable() {
         cell: ({ cell }) => {
           return <div>{cell.getValue<Intention['email']>()}</div>
         },
+        meta: {
+          label: 'E-mail',
+        },
       },
       {
         id: 'business',
@@ -81,6 +84,9 @@ export function IntentionTable() {
         ),
         cell: ({ cell }) => {
           return <div>{cell.getValue<Intention['business']>()}</div>
+        },
+        meta: {
+          label: 'Empresa',
         },
       },
       {
@@ -103,6 +109,9 @@ export function IntentionTable() {
               </TooltipContent>
             </Tooltip>
           )
+        },
+        meta: {
+          label: 'Mensagem',
         },
         maxSize: 300,
       },
@@ -157,6 +166,9 @@ export function IntentionTable() {
           return (
             <div>{formatDate(cell.getValue<Intention['created_at']>())}</div>
           )
+        },
+        meta: {
+          label: 'Data da Intenção',
         },
       },
       {
