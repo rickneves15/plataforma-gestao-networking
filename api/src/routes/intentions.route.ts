@@ -106,14 +106,6 @@ export const intentionsRoute: FastifyPluginAsyncZod = async app => {
       },
     },
     async (_, reply) => {
-      const token = app.jwt.sign(
-        { email: 'rick@email.com', role: 'ADMIN', name: 'Rick' },
-        {
-          expiresIn: env.JWT_EXPIRES_IN,
-          sub: '019a5bd4-3f1f-743a-afbd-048570b10f0b',
-        }
-      )
-
       const intentions = await db
         .select({
           id: schema.intentions.id,
