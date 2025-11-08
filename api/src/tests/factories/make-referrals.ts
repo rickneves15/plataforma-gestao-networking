@@ -1,7 +1,31 @@
 import { faker } from '@faker-js/faker'
 import { db } from '~/db/client'
 import { schema } from '~/db/schema'
-import { makeAuthenticatedUser, makeUser } from './make-user'
+import { makeAuthenticatedUser } from './make-user'
+
+type Response = {
+  referral: {
+    id?: string
+    status?: 'new' | 'in_progress' | 'completed' | 'lost'
+    createdAt?: Date
+    updatedAt?: Date
+    description: string
+    fromUserId: string
+    toUserId: string
+  }
+  toUser: {
+    id: string
+    name: string
+    email: string
+    business: string
+    createdAt: Date
+    updatedAt: Date
+    role: 'ADMIN' | 'MEMBER'
+    password: string
+  }
+  passwordBeforeHash: string
+  token: string
+}
 
 export async function makeReferral({
   fromId,
@@ -9,7 +33,7 @@ export async function makeReferral({
 }: {
   fromId: string
   insert?: boolean
-}) {
+}): Promise<Response> {
   const {
     user: toUser,
     passwordBeforeHash,

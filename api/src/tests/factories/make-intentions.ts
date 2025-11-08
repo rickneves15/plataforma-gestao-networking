@@ -1,4 +1,3 @@
-import { randomUUID } from 'crypto'
 import { faker } from '@faker-js/faker'
 import { db } from '~/db/client'
 import { schema } from '~/db/schema'

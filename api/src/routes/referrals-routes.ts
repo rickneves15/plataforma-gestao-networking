@@ -3,6 +3,7 @@ import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import z from 'zod'
 import { db } from '~/db/client'
 import { schema } from '~/db/schema'
+import { thanks } from '~/db/schema/thanks'
 import type { RequestUser } from '~/plugins/auth'
 import { responseErrorSchema } from '~/schemas/response'
 
@@ -93,6 +94,15 @@ export const referralsRoute: FastifyPluginAsyncZod = async app => {
                   name: z.string(),
                   business: z.string(),
                 }),
+                thanks: z
+                  .object({
+                    id: z.uuid(),
+                    message: z.string(),
+                    referralId: z.uuid(),
+                    createdAt: z.date(),
+                    updatedAt: z.date(),
+                  })
+                  .optional(),
                 toUserId: z.uuid(),
                 description: z.string().min(1),
                 status: referralStatusEnum,
@@ -139,6 +149,7 @@ export const referralsRoute: FastifyPluginAsyncZod = async app => {
               business: true,
             },
           },
+          thanks: true,
         },
         where: eq(schema.referrals.toUserId, userId),
         orderBy: (referrals, { desc }) => [desc(referrals.createdAt)],

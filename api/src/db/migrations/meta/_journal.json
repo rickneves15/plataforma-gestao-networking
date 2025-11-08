@@ -36,6 +36,13 @@
       "when": 1762575616342,
       "tag": "0004_change-description-column-not-nullable-to-referrals-table",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1762590544597,
+      "tag": "0005_add-thanks-table",
+      "breakpoints": true
     }
   ]
 }

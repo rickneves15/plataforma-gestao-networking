@@ -1,6 +1,7 @@
 import { relations } from 'drizzle-orm'
 import { pgEnum, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
 import { generateUuid } from '~/lib/uuid'
+import { thanks } from './thanks'
 import { users } from './users'
 
 export const referralsStatus = pgEnum('referrals_status', [
@@ -36,5 +37,9 @@ export const referralsRelations = relations(referrals, ({ one }) => ({
   toUser: one(users, {
     fields: [referrals.toUserId],
     references: [users.id],
+  }),
+  thanks: one(thanks, {
+    fields: [referrals.id],
+    references: [thanks.referralId],
   }),
 }))
