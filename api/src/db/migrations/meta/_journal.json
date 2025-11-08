@@ -43,6 +43,13 @@
       "when": 1762590544597,
       "tag": "0005_add-thanks-table",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1762594459149,
+      "tag": "0006_add-mettings-and-meeting-attendance-tables",
+      "breakpoints": true
     }
   ]
 }
