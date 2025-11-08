@@ -1,7 +1,7 @@
 'use client'
 
 import type { Column, ColumnDef } from '@tanstack/react-table'
-import { Text } from 'lucide-react'
+import { MoreHorizontal, Text } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { parseAsArrayOf, parseAsString, useQueryState } from 'nuqs'
 import { useMemo } from 'react'
@@ -9,6 +9,13 @@ import { DataTable } from '~/components/data-table/data-table'
 import { DataTableColumnHeader } from '~/components/data-table/data-table-column-header'
 import { DataTableToolbar } from '~/components/data-table/data-table-toolbar'
 import { Badge } from '~/components/ui/badge'
+import { Button } from '~/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '~/components/ui/dropdown-menu'
 import { useDataTable } from '~/hooks/use-data-table'
 import { useMembers } from '~/hooks/use-members'
 import { formatDate } from '~/lib/date'
@@ -109,6 +116,31 @@ export function MembersTable() {
         cell: ({ cell }) => {
           return <div>{formatDate(cell.getValue<User['created_at']>())}</div>
         },
+      },
+      {
+        id: 'actions',
+        cell: function Cell() {
+          return (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <MoreHorizontal className="size-4" />
+                  <span className="sr-only">Abrir Menu</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem
+                  onClick={() => {
+                    router.push(`/dashboard/payments/new`)
+                  }}
+                >
+                  Criar Cobrança
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )
+        },
+        size: 32,
       },
     ],
     [router],

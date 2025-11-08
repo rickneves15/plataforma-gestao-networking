@@ -56,7 +56,7 @@ const sidebarRoutes: SidebarRoutesType[] = [
     title: 'Pagamentos',
     url: '/dashboard/payments',
     icon: IconFileWord,
-    adminOnly: true,
+    membersOnly: true,
   },
   {
     title: 'Indicações',

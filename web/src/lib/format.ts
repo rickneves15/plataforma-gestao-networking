@@ -15,3 +15,28 @@ export function formatDate(
     return ''
   }
 }
+
+export function formatPrice(
+  value: number | string | undefined,
+  opts: { currency?: string; locale?: string } = {},
+): string {
+  if (
+    value === undefined ||
+    value === null ||
+    value === '' ||
+    isNaN(Number(value))
+  ) {
+    return ''
+  }
+  try {
+    const { currency = 'BRL', locale = 'pt-BR' } = opts
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(Number(value))
+  } catch (_err) {
+    return ''
+  }
+}

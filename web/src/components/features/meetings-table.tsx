@@ -1,16 +1,7 @@
 'use client'
 
 import type { Column, ColumnDef } from '@tanstack/react-table'
-import {
-  CheckCircle,
-  CircleEllipsis,
-  Icon,
-  MoreHorizontal,
-  Text,
-  User,
-  Users,
-  XCircle,
-} from 'lucide-react'
+import { MoreHorizontal, Text, User, Users } from 'lucide-react'
 import { parseAsArrayOf, parseAsString, useQueryState } from 'nuqs'
 import { useMemo } from 'react'
 import { toast } from 'sonner'
@@ -25,17 +16,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu'
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '~/components/ui/tooltip'
 import { useDataTable } from '~/hooks/use-data-table'
-import { useIntentions } from '~/hooks/use-intentions'
 import { useMeetings } from '~/hooks/use-meetings'
 import { formatDate } from '~/lib/date'
-import { cn } from '~/lib/utils'
-import { type Intention, IntentionStatus } from '~/schemas/intension.schema'
 import type { Meeting } from '~/schemas/meeting'
 import { Role } from '~/schemas/user.schema'
 import { useAuthStore } from '~/store/use-auth-store'
