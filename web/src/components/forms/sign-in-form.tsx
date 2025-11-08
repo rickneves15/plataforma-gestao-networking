@@ -13,8 +13,8 @@ import {
   FormMessage,
 } from '~/components/ui/form'
 import { Input } from '~/components/ui/input'
+import { PasswordInput } from '~/components/ui/password'
 import { Spinner } from '~/components/ui/spinner'
-import { StrongPasswordInput } from '~/components/ui/strong-password'
 import { useAuth } from '~/providers/auth-provider'
 import { type SignInType, signInSchema } from '~/schemas/sign-in-form-schema'
 
@@ -60,7 +60,7 @@ export function SignInForm() {
           render={({ field }) => (
             <FormItem>
               <FormControl>
-                <StrongPasswordInput {...field} />
+                <PasswordInput {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
