@@ -38,6 +38,7 @@ export type SidebarRoutesType = {
   url: string
   icon?: Icon
   adminOnly?: boolean
+  membersOnly?: boolean
 }
 
 const sidebarRoutes: SidebarRoutesType[] = [
@@ -57,6 +58,30 @@ const sidebarRoutes: SidebarRoutesType[] = [
     url: '/dashboard/members',
     icon: IconUsers,
     adminOnly: true,
+  },
+  {
+    title: 'Pagamentos',
+    url: '/dashboard/payments',
+    icon: IconFileWord,
+    adminOnly: true,
+  },
+  {
+    title: 'Indicações',
+    url: '/dashboard/referrals',
+    icon: IconReport,
+    membersOnly: true,
+  },
+  {
+    title: 'Reuniões',
+    url: '/dashboard/meetings',
+    icon: IconCamera,
+    membersOnly: true,
+  },
+  {
+    title: 'Cobranças',
+    url: '/dashboard/charges',
+    icon: IconFileAi,
+    membersOnly: true,
   },
 ]
 
