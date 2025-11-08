@@ -1,5 +1,7 @@
+import { relations } from 'drizzle-orm'
 import { pgEnum, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
 import { generateUuid } from '~/lib/uuid'
+import { referrals } from './referrals'
 
 export const usersRole = pgEnum('users_role', ['ADMIN', 'MEMBER'])
 
@@ -17,3 +19,7 @@ export const users = pgTable('users', {
     .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull(),
 })
+
+export const userRelations = relations(users, ({ many }) => ({
+  referrals: many(referrals),
+}))

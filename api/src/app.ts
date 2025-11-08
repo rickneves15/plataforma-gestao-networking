@@ -15,6 +15,7 @@ import { authRoute } from './routes/auth-route'
 import { healthRoute } from './routes/health-route'
 import { intentionsRoute } from './routes/intentions.route'
 import { invitesRoute } from './routes/invites-route'
+import { referralsRoute } from './routes/referrals-routes'
 import { usersRoute } from './routes/users-route'
 
 const server = Fastify().withTypeProvider<ZodTypeProvider>()
@@ -63,5 +64,6 @@ server.register(authRoute)
 server.register(intentionsRoute)
 server.register(invitesRoute)
 server.register(usersRoute)
+server.register(referralsRoute)
 
 export { server }

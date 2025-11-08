@@ -1,0 +1,1 @@
+ALTER TABLE "referrals" ALTER COLUMN "description" SET NOT NULL;

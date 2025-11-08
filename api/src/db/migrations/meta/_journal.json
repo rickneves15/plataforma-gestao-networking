@@ -22,6 +22,20 @@
       "when": 1762485581091,
       "tag": "0002_add-users-table",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1762572572676,
+      "tag": "0003_add-referrals-table",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1762575616342,
+      "tag": "0004_change-description-column-not-nullable-to-referrals-table",
+      "breakpoints": true
     }
   ]
 }
