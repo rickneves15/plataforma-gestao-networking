@@ -1,5 +1,12 @@
 import z from 'zod'
 
+export const Role = {
+  ADMIN: 'ADMIN',
+  MEMBER: 'MEMBER',
+}
+
+export const rolesSchema = z.enum(Role)
+
 export const userSchema = z.object({
   id: z.string(),
   name: z.string(),

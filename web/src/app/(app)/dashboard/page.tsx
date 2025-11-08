@@ -1,15 +1,12 @@
-'use client'
-
-import { useAuth } from '~/providers/auth-provider'
-
 export default function DashboardPage() {
-  const { onSignOut } = useAuth()
-  return (
-    <>
-      <h1>Dashboard Page</h1>
-      <button type="button" onClick={onSignOut}>
-        Sair
-      </button>
-    </>
-  )
+	return (
+		<div className="flex flex-1 flex-col">
+			<div className="@container/main flex flex-1 flex-col gap-2">
+				<div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
+					{/* dashboard status */}
+					{/* last Referrals */}
+				</div>
+			</div>
+		</div>
+	);
 }
